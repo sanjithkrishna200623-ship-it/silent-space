@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Silent Space</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 class="logo">Silent Space 🌙</h1>
+    <p class="tagline">Where silence finds support</p>
+
+    <div class="top-bar">
+        <span>Welcome, {{username}}</span>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="card post-box">
+        <form method="POST">
+            <textarea name="content" placeholder="Share your silent thoughts..." required></textarea>
+            <button type="submit" class="post-btn">Share</button>
+        </form>
+    </div>
+
+    {% for post in posts %}
+    <div class="card post-card {% if post[4] == 1 %}solved{% endif %}">
+
+        <div class="post-header">
+            <b>{{post[1]}}</b>
+            <small>{{post[3]}}</small>
+        </div>
+
+        <p class="post-content">{{post[2]}}</p>
+
+        {% if post[4] == 0 %}
+            <form method="POST">
+                <input type="hidden" name="react_post_id" value="{{post[0]}}">
+                <button class="sad-btn">😔 I Feel You</button>
+            </form>
+
+            <form method="POST">
+                <input type="hidden" name="solve_post_id" value="{{post[0]}}">
+                <button class="solve-btn">🌈 Solution Found</button>
+            </form>
+        {% else %}
+            <div class="solved-badge">
+                🌤️ This person found peace
+            </div>
+        {% endif %}
+
+        <form method="POST" class="comment-form">
+            <input type="hidden" name="post_id" value="{{post[0]}}">
+            <input name="comment" placeholder="Say something supportive..." required>
+            <button>Reply</button>
+        </form>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

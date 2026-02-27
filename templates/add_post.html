@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="card">
+    <h2>➕ Share Your Thoughts</h2>
+
+    <form method="POST">
+        <textarea name="content" placeholder="Type your thoughts..." required></textarea>
+
+        <select name="mood">
+            <option value="😄 Happy">😄 Happy</option>
+            <option value="😔 Sad">😔 Sad</option>
+            <option value="💪 Motivated">💪 Motivated</option>
+            <option value="🤯 Confused">🤯 Confused</option>
+        </select>
+
+        <button type="submit">Post 🚀</button>
+    </form>
+</div>
+
+{% endblock %}
